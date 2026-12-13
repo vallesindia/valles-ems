@@ -6728,6 +6728,13 @@ function deleteExpense(id){
 }
 /* Clicking a Docs pill in the bill list opens the attachment(s) directly — one file opens
    straight in a new tab; several files open a small chooser so it's still one click away. */
+/* Global copy: the View modal lives outside renderExpenses, where the list's own BILL_TYPE_LABELS is scoped — without this the View button threw a ReferenceError for every bill. */
+const BILL_TYPE_LABELS = { SUPPLIER:'Supplier', REIMBURSEMENT:'Reimbursement', STATUTORY:'Statutory', SALARY:'Salary', INTERBANK:'Inter-Bank' };
+function expPartyLabel(e){
+  if(e.billType==='SALARY') return e.employeeName || '—';
+  if(e.billType==='INTERBANK') return `${e.fromBankName||'?'} → ${e.toBankName||'?'}`;
+  return e.vendorName || '—';
+}
 function openExpenseViewSummary(id){
   const e = EXPENSES.find(x=>x.id===id); if(!e) return;
   const tot = calcExpenseTotals(e);
